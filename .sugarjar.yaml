@@ -1,0 +1,5 @@
+on_push: [lint]
+lint:
+  - ruff check --fix .
+  - ruff format .
+  - markdownlint-cli2 --fix *.md

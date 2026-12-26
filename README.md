@@ -1,14 +1,15 @@
 # collectd-apachelog
 
 This is a fork of the unmaintained
-[collectd-apachelog[(https://github.com/mirekys/collectd-apachelog).
+[collectd-apachelog[(https://github.com/mirekys/collectd-apachelog). It adds
+support for python3, multiple sites, and more.
 
 [Collectd](http://www.collectd.org/) plugin for obtaining request metrics from
 [Apache's](https://httpd.apache.org/) access log. Based on the
 [apache-log-parser](https://github.com/rory/apache-log-parser) library and the
 [collectd-python](https://collectd.org/documentation/manpages/collectd-python.5.shtml).
 
-# Installation & Configuration
+## Installation & Configuration
 
 * Install the [apache-log-parser](https://github.com/rory/apache-log-parser) package
 * Clone this repo: ```git clone https://github.com/mirekys/collectd-apachelog.git```
@@ -34,21 +35,23 @@ This is a fork of the unmaintained
     </Plugin>
     ```
 
-To monitor more than one site, add a `<Module apachelog>` block for each. Every block must have a different `Name`:
-```
-        <Module apachelog>
-                Name "siteA_requests"
-                AccessLog "/var/log/apache2/siteA-access.log"
-                AccessLogFormat "%h %l %u %t \"%r\" %>s %b"
-        </Module>
-        <Module apachelog>
-                Name "siteB_requests"
-                AccessLog "/var/log/apache2/siteB-access.log"
-                AccessLogFormat "%h %l %u %t \"%r\" %>s %b"
-        </Module>
+To monitor more than one site, add a `<Module apachelog>` block for each. Every
+block must have a different `Name`:
+
+```xml
+<Module apachelog>
+        Name "siteA_requests"
+        AccessLog "/var/log/apache2/siteA-access.log"
+        AccessLogFormat "%h %l %u %t \"%r\" %>s %b"
+</Module>
+<Module apachelog>
+        Name "siteB_requests"
+        AccessLog "/var/log/apache2/siteB-access.log"
+        AccessLogFormat "%h %l %u %t \"%r\" %>s %b"
+</Module>
 ```
 
-# Output
+## Output
 
 Output of the plugin is dependent mainly on the *Access_log_format* that you
 specify. It is used by the *apache-log-parser* which then returns specific keys
@@ -61,7 +64,7 @@ predetermined set of value paths).
 
 Output example:
 
-```
+```text
 serverX_requests/count-GET=4
 serverX_requests/count-GET-num_keepalives=3
 serverX_requests/bytes-GET-bytes_tx=16017
@@ -72,7 +75,7 @@ serverX_requests/count-GET-status_2xx=4
 serverX_requests/count-GET-status_3xx=0
 ```
 
-# Debugging
+## Debugging
 
 You can run this plugin in standalone debug mode, where it outputs to console
 what would be otherwise sent to the collectd daemon:
