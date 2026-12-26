@@ -9,7 +9,7 @@ https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/codeql.yml/bad
 https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/codeql.yml)
 
 This is a fork of the unmaintained
-[collectd-apachelog[(https://github.com/mirekys/collectd-apachelog). It adds
+[collectd-apachelog](https://github.com/mirekys/collectd-apachelog). It adds
 support for python3, multiple sites, and more.
 
 [Collectd](http://www.collectd.org/) plugin for obtaining request metrics from
