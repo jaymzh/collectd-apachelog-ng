@@ -96,7 +96,7 @@ class LogWatch(Thread):
 
     def tail(self):
         """Watch for, and enqueue lines appended to a file"""
-        tail = subprocess.Popen(["tail", "-f", self.logfile], stdout=subprocess.PIPE)
+        tail = subprocess.Popen(["tail", "-F", self.logfile], stdout=subprocess.PIPE)
         while not self.killed:
             line = tail.stdout.readline()
             self.line_queue.put(line)
