@@ -1,5 +1,13 @@
 # collectd-apachelog
 
+[![Lint](
+https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/lint.yml/badge.svg)](
+https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/lint.yml)
+[![CodeQL](
+https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/codeql.yml/badge.svg
+)](
+https://github.com/jaymzh/collectd-apachelog-ng/actions/workflows/codeql.yml)
+
 This is a fork of the unmaintained
 [collectd-apachelog[(https://github.com/mirekys/collectd-apachelog). It adds
 support for python3, multiple sites, and more.
